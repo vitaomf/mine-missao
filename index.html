@@ -3,62 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Mine Missão: construa, explore e jogue com a comunidade. Conheça o modpack e prepare sua próxima aventura.">
-  <title>Mine Missão — Um mundo para construir juntos</title>
-  <link rel="icon" href="assets/airship.webp">
+  <meta name="description" content="Campo de Marte: construa, explore e jogue com a comunidade. Conheça o modpack e prepare sua próxima aventura.">
+  <title>Campo de Marte — Um mundo para construir juntos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="hub.css">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="nav">
-    <div class="nav-top">
-      <a class="brand" href="#" aria-label="Mine Missão início">
-        <img class="brand-icon" src="assets/airship.webp" alt="" width="60" height="60">
-        <span>MINE MISSÃO</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Principal">
-        <a href="#mundo">O mundo</a>
-        <a href="#modpack">Modpack</a>
-        <a href="#comecar">Como jogar</a>
-        <a href="#duvidas">Dúvidas</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button id="theme" type="button" aria-label="Ativar tema claro">☼</button>
-        <a class="nav-join" href="#comecar">Começar <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </header>
-
-  <main id="conteudo">
-    <section class="hero sky-scene" aria-label="Abertura no céu com o dirigível 14">
+<main id="conteudo">
+    <section class="hero sky-scene hub-hero" aria-label="Campo de Marte: instalação e acesso">
       <div class="scene-layer sky-layer" data-depth="0.03" aria-hidden="true">
         <img src="assets/sky.webp" alt="" width="1200" height="675" fetchpriority="high">
       </div>
-      <div class="scene-layer cloud-layer" data-depth="0.05" aria-hidden="true">
-        <img src="assets/sky.webp" alt="" width="1200" height="675">
-      </div>
       <div class="scene-haze" aria-hidden="true"></div>
-      <div class="scene-layer airship-layer" data-depth="0.14">
-        <div class="airship-float">
-          <img src="assets/airship.webp" alt="Dirigível laranja com o número 14, logo do projeto Mine Missão" width="760" height="760">
+      <div class="hub-layout">
+        <div class="hub-panel">
+          <span class="hub-status">PRÉVIA · PREPARANDO A PRÓXIMA EXPEDIÇÃO</span>
+          <div class="hub-brand">
+            <h1><img class="hub-logo" src="assets/campo-de-marte-logo.webp" alt="Minecraft Campo de Marte" width="2688" height="1512" fetchpriority="high"></h1>
+            <span class="menu-splash">Seu próximo mundo!</span>
+          </div>
+          <p class="hub-intro">Escolha seu launcher e comece a jogar.</p>
+          <div class="launcher-grid">
+            <article class="launcher-card" aria-labelledby="modrinth-title">
+              <h2 id="modrinth-title">Modrinth</h2>
+              <p>Launcher e pacote para jogar.</p>
+              <a class="launcher-link" href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">1. Baixar launcher <span aria-hidden="true">↗</span><span class="sr-only"> Modrinth (nova aba)</span></a>
+              <button class="pack-button" type="button" disabled>2. Modpack Modrinth <span>Em preparação</span></button>
+            </article>
+            <article class="launcher-card" aria-labelledby="freesm-title">
+              <h2 id="freesm-title">Freesm</h2>
+              <p>Segundo caminho de instalação.</p>
+              <button class="launcher-link" type="button" disabled>1. Launcher <span>A confirmar</span></button>
+              <button class="pack-button" type="button" disabled>2. Modpack Freesm <span>Em preparação</span></button>
+            </article>
+          </div>
+          <aside class="java-note" role="note"><strong>Antes de instalar: confira o Java.</strong><span>A versão necessária será informada junto ao modpack.</span><a href="#comecar">Ver guia de instalação <span aria-hidden="true">↘</span></a></aside>
+          <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Endereço e convite do Discord em confirmação.</span></div><span class="server-status">Em breve</span></div>
         </div>
+        <div class="hub-art" aria-hidden="true"><div class="airship-float"><img src="assets/campo-de-marte-airship.webp" alt="" width="2048" height="2048"></div><span>CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
       </div>
-
-      <div class="hero-content">
-        <span class="eyebrow">EXPEDIÇÃO / MINE MISSÃO</span>
-        <h1>O céu é só<br>o <em>começo.</em></h1>
-        <p>Embarque no dirigível, conheça o modpack na descida e chegue até a comunidade no chão.</p>
-        <a class="button hero-cta" href="#comecar">Começar a aventura <span aria-hidden="true">↗</span></a>
-        <p class="hero-access">Gratuito para jogar · Instalação guiada e comunidade no Discord</p>
-      </div>
-
-      <div class="scene-bottom">
-        <span>Cenário ilustrativo · Logo original do projeto</span>
-        <button id="motion-toggle" type="button" aria-pressed="false">Pausar animações <span aria-hidden="true">Ⅱ</span></button>
-      </div>
+      <div class="hub-bottom"><span>Uma comunidade. Infinitas possibilidades.</span><button id="motion-toggle" type="button" aria-pressed="false">Pausar animações Ⅱ</button></div>
     </section>
 
     <div class="journey-descent">
@@ -79,102 +66,16 @@
         </svg>
       </div>
 
-      <section class="world section textured-stone" id="mundo">
-        <div class="section-heading">
-          <span class="eyebrow">01 / NA DESCIDA: UM MUNDO DE POSSIBILIDADES</span>
-          <h2>Menos limites.<br>Mais <em>“e se?”</em></h2>
-        </div>
-
-        <div class="world-grid">
-          <article class="feature feature-large">
-            <div class="real-video" data-video="rR8W-f9YhYA" data-title="This is Create. (2022)">
-              <button class="video-play" type="button" aria-label="Reproduzir: This is Create. (2022)">
-                <img src="https://i.ytimg.com/vi/rR8W-f9YhYA/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                <span class="play-disc" aria-hidden="true">▶</span>
-              </button>
-            </div>
-            <h3>Construa com Create.</h3>
-            <div class="video-source">Por Simi Cats · <a href="https://www.youtube.com/watch?v=rR8W-f9YhYA" target="_blank" rel="noopener noreferrer">Ver no YouTube ↗</a></div>
-          </article>
-
-          <article class="feature explore">
-            <div class="clip-preview">
-              <video class="ambient-clip" muted loop playsinline preload="none" poster="assets/exploration-poster.webp" aria-label="Gameplay real de Minecraft: coleta de madeira e caminhada pela floresta">
-                <source data-src="assets/exploration.mp4" type="video/mp4">
-              </video>
-              <button class="clip-toggle" type="button" aria-label="Reproduzir prévia de exploração" aria-pressed="false">Reproduzir</button>
-              <span class="clip-error" hidden>Prévia indisponível</span>
-            </div>
-            <h3>Explore seu próximo mundo.</h3>
-            <div class="video-source">Xbox México · <a href="https://commons.wikimedia.org/wiki/File:Minecraft_Gameplay.webm" target="_blank" rel="noopener noreferrer">Fonte</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · Adaptado, sem áudio</div>
-          </article>
-
-          <article class="feature community">
-            <div class="community-pending" role="img" aria-label="PDC: gravação real e anonimizada da comunidade em preparação">
-              <svg viewBox="0 0 64 48" aria-hidden="true">
-                <path d="M13 10h38v23H30L19 41v-8h-6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-                <circle cx="24" cy="22" r="2.2" fill="currentColor" />
-                <circle cx="32" cy="22" r="2.2" fill="currentColor" />
-                <circle cx="40" cy="22" r="2.2" fill="currentColor" />
-              </svg>
-              <strong>PDC · Comunidade no Discord</strong>
-              <span>Gravação da turma em preparação</span>
-            </div>
-            <h3>A aventura é em grupo.</h3>
-            <div class="video-source">Comunidade no Discord</div>
-          </article>
-        </div>
-        <p class="media-note">Gameplay de referência. Não é uma gravação do servidor.</p>
-      </section>
-
-      <section class="mod-section section textured-dirt" id="modpack">
-        <div class="mod-heading">
-          <div>
-            <span class="eyebrow">02 / DENTRO DO MODPACK</span>
-            <h2>Ferramentas para<br>suas grandes <em>ideias.</em></h2>
-          </div>
-          <p>Uma prévia do que faz parte da aventura.</p>
-        </div>
-
-        <div class="mod-list">
-          <article class="mod-tile">
-            <img src="assets/oak_planks.png" alt="" loading="lazy">
-            <h3>Create</h3>
-            <p>Mecanismos e automação.</p>
-            <small>CONSTRUA</small>
-          </article>
-          <article class="mod-tile">
-            <img src="assets/grass_block_side.png" alt="" loading="lazy">
-            <h3>Terralith</h3>
-            <p>Novos biomas e paisagens.</p>
-            <small>EXPLORE</small>
-          </article>
-          <article class="mod-tile">
-            <img src="assets/grass_block_top.png" alt="" loading="lazy">
-            <h3>Farmer’s Delight</h3>
-            <p>Cultivo e culinária.</p>
-            <small>CULTIVE</small>
-          </article>
-          <article class="mod-tile">
-            <img src="assets/oak_log.png" alt="" loading="lazy">
-            <h3>Sophisticated Backpacks</h3>
-            <p>Mochilas para suas viagens.</p>
-            <small>ORGANIZE</small>
-          </article>
-        </div>
-        <p class="mod-note">Seleção provisória de mods. A lista final, versões e launcher serão confirmados pelo Enéas.</p>
-      </section>
-
       <section class="start section textured-stone" id="comecar">
         <div class="start-intro">
-          <span class="eyebrow">03 / DAQUI ATÉ O PRIMEIRO BLOCO</span>
-          <h2>Sua aventura<br>começa <em>aqui.</em></h2>
-          <p>Três passos para preparar seu PC, instalar o pacote e encontrar a turma.</p>
+          <span class="eyebrow">01 / DAQUI ATÉ O PRIMEIRO BLOCO</span>
+          <h2>Do download<br>ao primeiro <em>bloco.</em></h2>
+          <p>Um guia rápido para quando o pacote estiver disponível.</p>
           <div class="release-note">
             <span class="status-dot"></span>
             <div>
               <strong>Preparando a próxima entrada</strong>
-              <p>Pacote oficial, requisitos e convite do Discord serão liberados aqui após confirmação do Enéas.</p>
+              <p>Pacote oficial e convite do Discord serão liberados aqui após confirmação do Enéas.</p>
             </div>
           </div>
         </div>
@@ -184,11 +85,21 @@
             <span class="step-number">01</span>
             <div>
               <h3>Prepare seu computador</h3>
-              <p>Confira os requisitos e escolha o perfil gráfico adequado no launcher (todos usam os mesmos mods do servidor).</p>
+              <p>Confira se seu PC aguenta jogar sem ou com shader. Os mods do servidor são os mesmos nos dois casos.</p>
+
+              <table class="req-table">
+                <caption>Requisitos mínimos</caption>
+                <thead><tr><th scope="col"><span class="sr-only">Peça</span></th><th scope="col">Sem shader</th><th scope="col">Com shader</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">CPU</th><td>4 núcleos</td><td>6 núcleos</td></tr>
+                  <tr><th scope="row">RAM do PC</th><td>8 GB</td><td>16 GB</td></tr>
+                  <tr><th scope="row">Placa de vídeo</th><td>Vídeo integrado</td><td>6 GB de VRAM</td></tr>
+                </tbody>
+              </table>
 
               <details>
-                <summary>Ver requisitos, perfis e diferença de RAM <span>+</span></summary>
-                <p>Perfis planejados: <strong>Mais leve</strong> (sem shaders, distância reduzida), <strong>Equilibrado</strong> (recomendado para jogar em grupo) e <strong>Visual</strong> (alcance maior). Importante: a <strong>memória RAM total do PC</strong> é diferente da <strong>RAM alocada ao Minecraft</strong> no launcher. Não instale versões aleatórias de Java ou drivers por conta própria.</p>
+                <summary>Diferença entre RAM do PC e RAM do jogo <span>+</span></summary>
+                <p>A tabela fala da <strong>memória RAM total do PC</strong>, que é diferente da <strong>RAM alocada ao Minecraft</strong> no launcher. Não instale versões aleatórias de Java ou drivers por conta própria.</p>
               </details>
             </div>
           </article>
@@ -198,9 +109,6 @@
             <div>
               <h3>Baixe o modpack</h3>
               <p>Use o pacote oficial de importação no launcher indicado pela equipe.</p>
-              <button type="button" class="button secondary pending" data-message="O modpack ainda não foi vinculado. A equipe precisa confirmar o arquivo, o checksum e a versão oficial.">
-                Baixar modpack <span>↓</span>
-              </button>
               <span class="availability">Pacote, versão e checksum em confirmação</span>
             </div>
           </article>
@@ -210,9 +118,6 @@
             <div>
               <h3>Entre no Discord</h3>
               <p>Veja as regras, libere seu acesso ao servidor e jogue em grupo.</p>
-              <button type="button" class="button secondary pending" data-message="O convite oficial do Discord ainda será adicionado pela equipe.">
-                Entrar no Discord <span>↗</span>
-              </button>
               <span class="availability">Convite oficial em confirmação</span>
             </div>
           </article>
@@ -221,7 +126,7 @@
 
       <section class="faq section" id="duvidas">
         <div>
-          <span class="eyebrow">04 / ANTES DE PARTIR</span>
+          <span class="eyebrow">02 / ANTES DE PARTIR</span>
           <h2>Ficou alguma<br><em>dúvida?</em></h2>
         </div>
 
@@ -261,25 +166,24 @@
       </section>
     </div>
 
-    <section class="closing ground-arrival" aria-label="Chegada à casa com moinho d'água">
+    <section class="closing ground-arrival" aria-label="Paisagem real do modpack Campo de Marte">
       <div class="ground-landscape" aria-hidden="true">
-        <img src="assets/land.webp" alt="" width="1536" height="1024" loading="lazy">
+        <img src="assets/mundo-campo-de-marte.webp" alt="" width="1920" height="1080" loading="lazy">
       </div>
       <div class="ground-veil" aria-hidden="true"></div>
 
       <div class="closing-content">
-        <span class="eyebrow">CHEGADA AO CHÃO · O MUNDO É DE BLOCOS</span>
+        <span class="eyebrow">UM OLHAR PARA DENTRO · CAPTURA REAL DO MODPACK</span>
         <h2>Nos vemos<br>do outro <em>lado.</em> <span>↗</span></h2>
-        <p>A viagem começa no céu e termina na casa com moinho d’água.</p>
+        <p>Construções, paisagens e histórias que já fazem parte deste mundo.</p>
         <div class="closing-actions">
-          <a class="button primary" href="#comecar">Começar minha aventura <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="https://drive.google.com/drive/folders/1ZBJykq7p6rCCogsISXKWONyEIZFNELIF" target="_blank" rel="noopener noreferrer">Ver capturas do mundo <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba no Google Drive)</span></a>
         </div>
       </div>
 
       <footer>
         <a class="brand" href="#">
-          <img src="assets/airship.webp" alt="" width="65" height="65">
-          <span>MINE MISSÃO</span>
+          <img class="brand-logo" src="assets/campo-de-marte-logo.webp" alt="Campo de Marte" width="2688" height="1512">
         </a>
         <p>Uma comunidade. Infinitas possibilidades.</p>
         <span>Projeto independente criado por Enéas, sem afiliação à Mojang ou Microsoft.</span>
