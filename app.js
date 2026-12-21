@@ -12,6 +12,19 @@ copyServer.addEventListener('click', async () => {
   setTimeout(() => { copyServer.textContent = 'Copiar endereço'; }, 4000);
 });
 
+const sendPc = document.querySelector('#send-pc');
+sendPc.addEventListener('click', async () => {
+  const url = location.origin + location.pathname;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Campo de Marte', url }); return; }
+    await navigator.clipboard.writeText(url); sendPc.textContent = 'Link copiado';
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    sendPc.textContent = 'Copie o link na barra do navegador';
+  }
+  setTimeout(() => { sendPc.textContent = 'Enviar link para o PC'; }, 4000);
+});
+
 const music = document.querySelector('#music'), song = document.querySelector('#theme-song');
 const syncMusic = () => { music.setAttribute('aria-pressed', String(!song.paused)); };
 music.addEventListener('click', () => { if (song.paused) song.play().catch(syncMusic); else song.pause(); });

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#91c1cd">
   <meta name="description" content="Campo de Marte: construa, explore e jogue com a comunidade. Conheça o modpack e prepare sua próxima aventura.">
   <title>Campo de Marte — Um mundo para construir juntos</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -26,8 +27,12 @@
         <div class="hub-panel">
           <span class="hub-status">MINECRAFT 1.21.1 · NEOFORGE</span>
           <div class="hub-brand">
-            <h1><img class="hub-logo" src="assets/campo-de-marte-logo.webp" alt="Minecraft Campo de Marte" width="2688" height="1512" fetchpriority="high"></h1>
+            <h1><img class="hub-logo" src="assets/campo-de-marte-logo.webp" srcset="assets/campo-de-marte-logo-1200.webp 1200w, assets/campo-de-marte-logo.webp 2688w" sizes="(max-width:1000px) 92vw, 56vw" alt="Minecraft Campo de Marte" width="2688" height="1512" fetchpriority="high"></h1>
             <span class="menu-splash">Seu próximo mundo!</span>
+          </div>
+          <div class="send-pc">
+            <p>O jogo roda no computador. Mande o link para o seu e baixe por lá.</p>
+            <button id="send-pc" type="button" aria-live="polite">Enviar link para o PC</button>
           </div>
           <p class="hub-intro">Escolha seu launcher e comece a jogar.</p>
           <div class="launcher-grid">
@@ -47,7 +52,7 @@
           <aside class="java-note" role="note"><strong>Antes de instalar: confira o Java.</strong><span>O Minecraft 1.21.1 usa Java 21.</span><a href="#comecar">Ver requisitos <span aria-hidden="true">↘</span></a></aside>
           <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Use este endereço em Multijogador:</span><code id="server-address">practicing-incentives.tun.ply.gg</code></div><button id="copy-server" type="button" aria-live="polite">Copiar endereço</button></div>
         </div>
-        <div class="hub-art" aria-hidden="true"><div class="airship-float"><img src="assets/campo-de-marte-airship.webp" alt="" width="2048" height="2048"></div><span>CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
+        <div class="hub-art" aria-hidden="true"><div class="airship-float"><img src="assets/campo-de-marte-airship.webp" srcset="assets/campo-de-marte-airship-720.webp 720w, assets/campo-de-marte-airship.webp 2048w" sizes="(max-width:560px) 64vw, (max-width:1000px) 31vw, 50vw" alt="" width="2048" height="2048"></div><span>CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
       </div>
       <div class="hub-bottom"><span>Uma comunidade. Infinitas possibilidades.</span><button id="motion-toggle" type="button" aria-pressed="false">Pausar animações Ⅱ</button></div>
     </section>

@@ -22,13 +22,18 @@
 }
 .hub-logo { display:block; width:100%; height:auto; aspect-ratio:2.8; object-fit:cover; }
 .hero .hub-intro { color:var(--hub-ink); font-size:18px; max-width:none; line-height:1.5; margin:0 0 14px; font-weight:700; }
+/* Só em aparelho de toque: o modpack não instala no celular, então o caminho é levar o link ao PC. */
+.send-pc { display:none; margin-bottom:22px; }
+.hero .send-pc p { margin:0 0 10px; max-width:none; color:var(--hub-ink); font-size:16px; font-weight:700; line-height:1.45; }
+.send-pc button { width:100%; max-width:420px; min-height:52px; padding:10px 16px; border:2px solid #111; border-radius:0; background:var(--hub-ink); color:var(--hub-cream); font-size:16px; font-weight:700; box-shadow:inset 2px 2px #ffffff26,inset -2px -2px #0006; }
+@media (max-width:560px), (hover:none) and (pointer:coarse) { .send-pc { display:block; } }
 .launcher-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .launcher-card { padding:16px; background:linear-gradient(135deg,#293431f5,#17231ff5); border:2px solid var(--hub-card-border); border-radius:0; box-shadow:inset 2px 2px #ffffff26,inset -2px -2px #0006,4px 4px #17363d26; color:var(--hub-cream); }
 .launcher-card h2 { font:700 23px/1.2 monospace; letter-spacing:-.4px; color:var(--hub-cream); margin:0; text-shadow:2px 2px #111; }
 .hero .launcher-card p { font-size:12px; color:var(--hub-card-text); margin:5px 0 14px; line-height:1.5; }
 .launcher-link { display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%; min-height:48px; border:2px solid #111; border-radius:0; padding:10px 12px; font:700 14px/1.3 monospace; text-align:left; box-shadow:inset 2px 2px #fff7,inset -2px -3px #0007; text-shadow:1px 2px #222; }
 .launcher-link { color:#fff; background:repeating-linear-gradient(135deg,var(--hub-stone-light) 0 3px,var(--hub-stone) 3px 6px); }
-.launcher-link:hover { background:var(--hub-stone-hover); outline:2px solid var(--hub-cream); outline-offset:0; }
+@media (hover:hover) { .launcher-link:hover { background:var(--hub-stone-hover); outline:2px solid var(--hub-cream); outline-offset:0; } }
 .launcher-link:active { box-shadow:inset 2px 2px #0007,inset -2px -2px #fff4; }
 .pack-button { margin-top:8px; }
 .java-note { margin-top:14px; padding:13px 16px; border-left:3px solid var(--hub-amber); background:#17363df2; color:var(--hub-cream); border-radius:0; display:grid; grid-template-columns:1fr auto; gap:3px 12px; font-size:12px; line-height:1.5; }
@@ -70,20 +75,26 @@
   .nav .nav-links a { min-height:44px; display:flex; align-items:center; font-size:13px; padding:0; }
   .hub-hero { padding-top:20px; min-height:0; }
   .hub-status { font-size:12px; letter-spacing:1px; max-width:none; }
-  .hub-brand { width:100%; margin-bottom:22px; }
+  .hub-panel { display:contents; }
+  .hub-status { justify-self:start; order:-3; }
+  .hub-brand { width:100%; margin-bottom:0; order:-2; }
+  .hub-art { position:static; order:-1; width:64%; margin:-2% auto 2%; }
+  .hub-art img { width:100%; margin:0; }
   .hero .hub-intro { font-size:16px; margin-bottom:12px; }
   .hub-hero .scene-haze { background:#fff3dc80; }
-  .hub-art { display:none; }
-  .launcher-grid { grid-template-columns:1fr; gap:12px; }
-  .launcher-card { padding:14px; }
-  .launcher-card h2 { font-size:22px; }
-  .launcher-link { font-size:13px; }
-  .java-note { grid-template-columns:1fr; }
-  .java-note a { grid-column:1; grid-row:auto; min-height:44px; display:flex; align-items:center; }
-  .server-strip { padding:14px; align-items:flex-start; flex-direction:column; gap:6px; }
+  .launcher-grid { grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; }
+  .launcher-card { padding:12px 10px 10px; }
+  .launcher-card h2 { font-size:20px; margin-bottom:10px; }
+  .launcher-card p { display:none; }
+  .launcher-link { min-height:56px; padding:8px; text-wrap:balance; font-size:clamp(12px, 3.3vw, 13px); }
+  .launcher-link [aria-hidden] { display:none; }
+  .java-note { padding:10px 14px; }
+  .server-strip { padding:14px; align-items:stretch; flex-direction:column; gap:12px; }
+  .server-strip code { font-size:clamp(12px, 3.7vw, 15px); }
+  .server-strip button { min-height:48px; font-size:16px; }
   .hub-bottom { margin-top:22px; }
   .hub-bottom button { flex-shrink:0; }
-  .hub-bottom > span { font-size:12px; }
+  .hub-bottom > span { text-wrap:balance; }
 }
 /* Requisitos mínimos (dados enviados pelo Vitor em 13/12/2026). */
 .start { align-items:center; }
@@ -154,12 +165,14 @@
   .gallery-track, .videos .world-grid { margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter); }
   .videos .world-grid { display:flex; gap:14px; margin-top:26px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:14px; }
   .videos .feature { flex:0 0 84%; scroll-snap-align:start; }
+  .videos .feature:has(iframe) { flex-basis:100%; }
   .qr { display:none; }
   .music { top:14px; right:var(--gutter); width:44px; height:44px; }
   .music[aria-pressed=true] { right:0; }
   .farewell { flex-direction:column; align-items:flex-start; }
   .farewell img { width:240px; }
   .ground-arrival footer .brand-logo { width:260px; height:93px; }
-  .community { flex-direction:column; align-items:flex-start; padding:20px; }
+  .community { flex-direction:column; align-items:stretch; padding:20px; }
+  .community .button { width:100%; justify-content:center; }
   .credits { padding:20px; grid-template-columns:96px minmax(0, 1fr); gap:16px; }
 }
