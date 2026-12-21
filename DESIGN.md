@@ -24,3 +24,12 @@ Celular (21/12/2026, pedido do Vitor): o jogo não instala no celular, então a 
 - O diário só cita mods que estão no `.mrpack`. Ao trocar o pacote, conferir de novo.
 - `.hub-layout` não recebe clique, só os filhos: é o que deixa tocar no avião que passa atrás.
 - Som do motor: sintetizado em `eggs.js` (Web Audio, sem arquivo). Toca baixo quando um avião passa com o botão de som ligado, ou ao tocar no avião. Nunca começa sozinho; para com "Pausar animações".
+
+## Descida em pixel art
+
+A página desce o mundo ao rolar. `.layered` põe a camada no topo da seção: `camada-grama.png` (requisitos), `camada-pedra.png` (mundo), `camada-funda.png` (vídeos), `camada-lava.png` (dúvidas). 192x20 px, exibidas em 3x no PC e 2x no celular.
+
+- `.ic` com `--i` de 0 a 14 escolhe o ícone em `icones.png` (16x16, só em 2x ou 3x): pena, mundo, escudo, chave, engrenagem, caveira, torre, portal, CPU, RAM, placa de vídeo, picareta, esmeralda, alerta, coração.
+- Capturas em moldura de madeira com legenda em placa. A barra de rolagem saiu; `.route` leva o avião laranja até a foto atual e mostra "5 / 10" (`syncRoute` em `app.js`).
+- Dúvidas em painéis com o piloto falando; fogueira de 4 quadros na comunidade, que obedece "Pausar animações" e movimento reduzido; foto do Enéias em moldura dourada.
+- Tudo desenhado para este site, sem textura da Mojang.

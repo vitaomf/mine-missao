@@ -2,3 +2,5 @@ Block textures: Minecraft Java Edition 1.21.1 assets, retrieved from the Inventi
 Source: https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.1/assets/minecraft/textures/block
 Minecraft assets belong to Mojang / Microsoft. This independent community project is not affiliated with them.
 The isometric composition and website interface are original code-based artwork.
+
+Original pixel art made for this site: icones.png, camada-*.png, fogueira.png, piloto.png, aviao-*.png, fumaca.png.

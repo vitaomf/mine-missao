@@ -32,7 +32,13 @@ song.addEventListener('play', syncMusic);
 song.addEventListener('pause', syncMusic);
 
 const track = document.querySelector('.gallery-track'), steps = document.querySelectorAll('.gallery-nav button');
-const syncSteps = () => { steps[0].disabled = track.scrollLeft < 8; steps[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+const route = document.querySelector('.route');
+const syncRoute = () => {
+  const progress = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth), total = track.children.length;
+  route.style.setProperty('--at', Math.min(1, progress));
+  route.lastElementChild.textContent = Math.round(progress * (total - 1)) + 1 + ' / ' + total;
+};
+const syncSteps = () => { syncRoute(); steps[0].disabled = track.scrollLeft < 8; steps[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
 steps.forEach(button => button.addEventListener('click', () => {
   const width = track.children[1].offsetLeft - track.children[0].offsetLeft;
   track.scrollBy({ left: width * Number(button.dataset.step), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
