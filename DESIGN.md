@@ -34,3 +34,10 @@ A página desce o mundo ao rolar. `.layered` põe a camada no topo da seção: `
 - Dúvidas em painéis com o piloto falando; fogueira de 4 quadros na comunidade, que obedece "Pausar animações" e movimento reduzido; foto do Enéias em moldura dourada.
 - Tudo desenhado para este site, sem textura da Mojang.
 - Logos oficiais `modrinth.svg` e `freesm.svg` ao lado do nome nos cartões dos launchers, sem alterar cor nem forma.
+
+## Tutorial e ícone da aba
+
+- `#instalar`, logo depois dos requisitos: dois painéis (Modrinth e Freesm), 5 passos numerados cada, e a faixa do servidor no fim. O link "Primeira vez?" na abertura leva até lá.
+- Nomes de botões do Freesm conferidos na tradução pt-BR do Prism Launcher, de onde ele vem: Contas, Adicionar instância, Importar, Iniciar.
+- `.copy-server`: qualquer botão com essa classe copia o endereço do servidor.
+- `favicon.png`: dirigível "14" em pixel art 16x16 ampliado 4x. O letreiro inteiro não se lê nesse tamanho.

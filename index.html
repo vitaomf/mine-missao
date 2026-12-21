@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#91c1cd">
   <meta name="description" content="Campo de Marte: construa, explore e jogue com a comunidade. Conheça o modpack e prepare sua próxima aventura.">
   <title>Campo de Marte — Um mundo para construir juntos</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="main.css">
   <link rel="stylesheet" href="hub.css">
 </head>
@@ -38,7 +38,7 @@
             <p>O jogo roda no computador. Mande o link para o seu e baixe por lá.</p>
             <button id="send-pc" type="button" aria-live="polite">Enviar link para o PC</button>
           </div>
-          <p class="hub-intro">Escolha seu launcher e comece a jogar.</p>
+          <p class="hub-intro">Escolha seu launcher e comece a jogar. <a href="#instalar">Primeira vez? Veja o passo a passo</a></p>
           <div class="launcher-grid">
             <article class="launcher-card" aria-labelledby="modrinth-title">
               <h2 id="modrinth-title"><img src="assets/modrinth.svg" alt="" width="32" height="32">Modrinth</h2>
@@ -54,7 +54,7 @@
             </article>
           </div>
           <aside class="java-note" role="note"><strong>Antes de instalar: confira o Java.</strong><span>O Minecraft 1.21.1 usa Java 21.</span><a href="#comecar">Ver requisitos <span aria-hidden="true">↘</span></a></aside>
-          <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Use este endereço em Multijogador:</span><code id="server-address">practicing-incentives.tun.ply.gg</code></div><button id="copy-server" type="button" aria-live="polite">Copiar endereço</button></div>
+          <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Use este endereço em Multijogador:</span><code id="server-address">practicing-incentives.tun.ply.gg</code></div><button class="copy-server" type="button" aria-live="polite">Copiar endereço</button></div>
         </div>
         <div class="hub-art"><button id="airship" class="airship-float" type="button" aria-label="Abrir o diário de bordo do dirigível CDM-14"><img src="assets/campo-de-marte-airship.webp" srcset="assets/campo-de-marte-airship-720.webp 720w, assets/campo-de-marte-airship.webp 2048w" sizes="(max-width:560px) 64vw, (max-width:1000px) 31vw, 50vw" alt="" width="2048" height="2048"></button><span aria-hidden="true">CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
       </div>
@@ -100,6 +100,36 @@
             <tr><th scope="row"><span class="ic" style="--i:15" aria-hidden="true"></span>Armazenamento</th><td>SSD</td><td>SSD</td></tr>
           </tbody>
         </table>
+      </section>
+
+      <section class="install section" id="instalar" aria-labelledby="install-title">
+        <h2 id="install-title">Instale passo a <em>passo.</em></h2>
+        <p>Nunca mexeu com modpack? Escolha um dos dois launchers e siga a ordem.</p>
+        <div class="guides">
+          <article class="guide">
+            <h3><img src="assets/modrinth.svg" alt="" width="32" height="32">Modrinth</h3>
+            <p>O mais fácil no Windows. Usa a conta original do Minecraft.</p>
+            <ol>
+              <li><p>Baixe e instale o <a href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">Modrinth<span class="sr-only"> (nova aba)</span></a>.</p></li>
+              <li><p>Abra o Modrinth e entre com a sua conta do Minecraft.</p></li>
+              <li><p>Baixe o arquivo <strong>.mrpack</strong> na <a href="https://drive.google.com/drive/folders/1B4ycUIg_9i8OQgdikL6c7v7M3o4EfFBr" target="_blank" rel="noopener noreferrer">pasta do modpack<span class="sr-only"> (nova aba no Google Drive)</span></a>.</p></li>
+              <li><p>Dê dois cliques no arquivo baixado. O Modrinth instala tudo sozinho.</p></li>
+              <li><p>Quando terminar, abra o Campo de Marte e jogue.</p></li>
+            </ol>
+          </article>
+          <article class="guide">
+            <h3><img src="assets/freesm.svg" alt="" width="32" height="32">Freesm</h3>
+            <p>Funciona no Windows e no Linux.</p>
+            <ol>
+              <li><p>Baixe e instale o <a href="https://freesmlauncher.org/" target="_blank" rel="noopener noreferrer">Freesm<span class="sr-only"> (nova aba)</span></a>.</p></li>
+              <li><p>Abra o Freesm e adicione a sua conta em <strong>Contas</strong>.</p></li>
+              <li><p>Baixe o arquivo <strong>.zip</strong> na <a href="https://drive.google.com/drive/folders/1B4ycUIg_9i8OQgdikL6c7v7M3o4EfFBr" target="_blank" rel="noopener noreferrer">pasta do modpack<span class="sr-only"> (nova aba no Google Drive)</span></a>. Não precisa descompactar.</p></li>
+              <li><p>Clique em <strong>Adicionar instância</strong>, vá até <strong>Importar</strong> e escolha o arquivo .zip.</p></li>
+              <li><p>Quando terminar, selecione o Campo de Marte e clique em <strong>Iniciar</strong>.</p></li>
+            </ol>
+          </article>
+        </div>
+        <div class="server-strip"><div><strong>Agora é só entrar.</strong><span>No jogo, abra Multijogador, adicione um servidor e cole o endereço:</span><code>practicing-incentives.tun.ply.gg</code></div><button class="copy-server" type="button" aria-live="polite">Copiar endereço</button></div>
       </section>
 
       <section class="gallery section layered" id="mundo" aria-labelledby="gallery-title">

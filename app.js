@@ -5,12 +5,11 @@ applyTheme(storedTheme === 'light');
 themeButton?.addEventListener('click', () => { const light = document.documentElement.dataset.theme !== 'light'; applyTheme(light); try { localStorage.setItem('mine-theme', light ? 'light' : 'dark'); } catch {} });
 let toastTimer; document.querySelectorAll('.pending').forEach(button => button.addEventListener('click', () => { const toast = document.querySelector('#toast'); toast.textContent = button.dataset.message; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 6500); }));
 
-const copyServer = document.querySelector('#copy-server');
-copyServer.addEventListener('click', async () => {
+document.querySelectorAll('.copy-server').forEach(copyServer => copyServer.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(document.querySelector('#server-address').textContent); copyServer.textContent = 'Endereço copiado'; }
   catch { copyServer.textContent = 'Selecione e copie'; }
   setTimeout(() => { copyServer.textContent = 'Copiar endereço'; }, 4000);
-});
+}));
 
 const sendPc = document.querySelector('#send-pc');
 sendPc.addEventListener('click', async () => {
