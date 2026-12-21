@@ -112,8 +112,7 @@
 .req-table tr:last-child > * { border-bottom:0; }
 
 /* Música tema: só toca com clique. Acompanha a rolagem apenas enquanto toca, para poder pausar. */
-.music { position:absolute; z-index:40; top:16px; right:16px; width:48px; height:48px; display:grid; place-items:center; padding:0; border:2px solid #111; border-radius:0; background:var(--hub-stone); color:#fff; box-shadow:inset 2px 2px #fff7,inset -2px -3px #0007; }
-.music[aria-pressed=true] { position:fixed; }
+.music { position:fixed; z-index:40; top:16px; right:16px; width:48px; height:48px; display:grid; place-items:center; padding:0; border:2px solid #111; border-radius:0; background:var(--hub-stone); color:#fff; box-shadow:inset 2px 2px #fff7,inset -2px -3px #0007; }
 .music .on, .music[aria-pressed=true] .off { display:none; }
 .music[aria-pressed=true] .on { display:inline; }
 
@@ -170,8 +169,7 @@
   .videos .feature { flex:0 0 84%; scroll-snap-align:start; }
   .videos .feature:has(iframe) { flex-basis:100%; }
   .qr { display:none; }
-  .music { top:14px; right:var(--gutter); width:44px; height:44px; }
-  .music[aria-pressed=true] { right:0; }
+  .music { top:14px; right:8px; width:44px; height:44px; }
   .farewell { flex-direction:column; align-items:flex-start; }
   .farewell button { width:240px; }
   .ground-arrival footer .brand-logo { width:260px; height:93px; }

@@ -10,7 +10,7 @@ Captura real: MINE ENEAS/screenshots/2026-12-13_12.36.55.png (Drive fornecido po
 
 Tokens: design-tokens.json (DTCG 2025.10). Cores fixas do hub no bloco :root de hub.css, iguais nos dois temas. Texto mínimo 12px. Logo em caixa 2.8:1 com recuo fluido; frase amarela presa à logo (top 80%, tamanho em cqi).
 
-Pedidos do Enéias aplicados em 21/12/2026: requisitos em destaque com frases do modpack, carrossel de 10 capturas (assets/galeria), 6 vídeos (pôster local, YouTube só ao clicar), grupo de WhatsApp com QR no lugar do Discord, créditos e "Nos vemos do outro lado" como texto final. Música: botão no canto superior, nunca toca sozinha; só acompanha a rolagem enquanto toca. Céu novo, personagem (alter-ego.webp) no fechamento e logo maior no rodapé, também enviados por ele.
+Pedidos do Enéias aplicados em 21/12/2026: requisitos em destaque com frases do modpack, carrossel de 10 capturas (assets/galeria), 6 vídeos (pôster local, YouTube só ao clicar), grupo de WhatsApp com QR no lugar do Discord, créditos e "Nos vemos do outro lado" como texto final. Música: botão no canto superior, nunca toca sozinha; fica sempre no mesmo lugar da tela, ligado ou desligado. Céu novo, personagem (alter-ego.webp) no fechamento e logo maior no rodapé, também enviados por ele.
 
 Equilíbrio (21/12/2026, pedido do Vitor): toda seção usa a mesma margem lateral, --gutter em main.css (20px no celular). Ordem: abertura, requisitos, mundo, vídeos, dúvidas, comunidade e crédito, despedida. Crédito só do Enéias, um nome, com assets/eneias.webp (recorte da foto que ele mandou e liberou em 21/12/2026); não citar o criador do site. No celular, capturas e vídeos deslizam para o lado e o QR some, fica o botão do grupo.
 
