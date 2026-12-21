@@ -73,11 +73,12 @@
       <section class="start section textured-stone" id="comecar">
         <div>
           <h2>Prepare seu<br><em>computador.</em></h2>
-          <p>Confira se seu PC aguenta jogar sem ou com shader. Os mods do servidor são os mesmos nos dois casos.</p>
+          <p>Tudo pensado para o seu PC. Confira se ele aguenta jogar sem ou com shader. Os mods do servidor são os mesmos nos dois casos.</p>
           <ul class="perks">
             <li>Modpack otimizado para PC fraco</li>
             <li>Mundo pré-carregado para evitar travamentos</li>
             <li>Proteção de conta para o seu personagem</li>
+            <li>Mods configurados à mão</li>
           </ul>
         </div>
         <table class="req-table">
@@ -93,7 +94,7 @@
 
       <section class="gallery section" id="mundo" aria-labelledby="gallery-title">
         <div class="gallery-head">
-          <h2 id="gallery-title">Tudo pensado<br>para o <em>seu PC.</em></h2>
+          <h2 id="gallery-title">Um mundo inteiro<br>para <em>explorar.</em></h2>
           <div class="gallery-nav">
             <button class="button secondary" type="button" data-step="-1" aria-label="Capturas anteriores">←</button>
             <button class="button secondary" type="button" data-step="1" aria-label="Próximas capturas">→</button>
@@ -149,47 +150,6 @@
         </div>
       </section>
 
-      <section class="faq section" id="duvidas">
-        <div>
-          <span class="eyebrow">ANTES DE PARTIR</span>
-          <h2>Ficou alguma<br><em>dúvida?</em></h2>
-        </div>
-
-        <div class="questions">
-          <details class="help-disclosure">
-            <summary>Precisa de ajuda para instalar? <span>+</span></summary>
-            <div class="help-tool">
-              <h3>Travou em alguma etapa?</h3>
-              <p>Selecione o problema e veja como resolver.</p>
-              <label for="help-topic">Onde você precisa de ajuda?</label>
-              <select id="help-topic">
-                <option value="install">Não sei como instalar</option>
-                <option value="launch">O jogo não abre</option>
-                <option value="join">Não consigo entrar no servidor</option>
-                <option value="performance">O jogo está lento</option>
-              </select>
-              <output id="help-answer" aria-live="polite">Confira se está usando o pacote e o launcher indicados pela equipe. Anote em qual etapa parou e peça ajuda no grupo de WhatsApp.</output>
-              <button id="copy-help" type="button" class="button secondary">Copiar modelo para pedir ajuda</button>
-            </div>
-          </details>
-
-          <details>
-            <summary>Preciso pagar para jogar? <span>+</span></summary>
-            <p>Não cobramos pelo acesso ao servidor ou ao modpack. O acesso é gratuito e nenhuma vantagem no jogo depende de pagamento.</p>
-          </details>
-
-          <details>
-            <summary>O jogo não abriu. Onde peço ajuda? <span>+</span></summary>
-            <p>No <a href="#comunidade">grupo de WhatsApp do modpack</a>. Informe sempre o sistema do computador, a versão do modpack e a mensagem de erro.</p>
-          </details>
-
-          <details>
-            <summary>Posso contribuir com o projeto? <span>+</span></summary>
-            <p>Sim: traga ideias, ajude novos jogadores e participe das construções. A forma de apoio financeiro voluntário ainda está sendo definida pelo Enéias.</p>
-          </details>
-        </div>
-      </section>
-
       <section class="videos section" id="videos" aria-labelledby="videos-title">
         <h2 id="videos-title">Veja em <em>movimento.</em></h2>
         <div class="world-grid">
@@ -237,6 +197,47 @@
           </article>
         </div>
       </section>
+
+      <section class="faq section" id="duvidas">
+        <div>
+          <h2>Ficou alguma<br><em>dúvida?</em></h2>
+          <p>Não achou a resposta aqui? Pergunte no <a href="#comunidade">grupo de WhatsApp</a>.</p>
+        </div>
+
+        <div class="questions">
+          <details class="help-disclosure">
+            <summary>Precisa de ajuda para instalar? <span>+</span></summary>
+            <div class="help-tool">
+              <h3>Travou em alguma etapa?</h3>
+              <p>Selecione o problema e veja como resolver.</p>
+              <label for="help-topic">Onde você precisa de ajuda?</label>
+              <select id="help-topic">
+                <option value="install">Não sei como instalar</option>
+                <option value="launch">O jogo não abre</option>
+                <option value="join">Não consigo entrar no servidor</option>
+                <option value="performance">O jogo está lento</option>
+              </select>
+              <output id="help-answer" aria-live="polite">Confira se está usando o pacote e o launcher indicados pela equipe. Anote em qual etapa parou e peça ajuda no grupo de WhatsApp.</output>
+              <button id="copy-help" type="button" class="button secondary">Copiar modelo para pedir ajuda</button>
+            </div>
+          </details>
+
+          <details>
+            <summary>Preciso pagar para jogar? <span>+</span></summary>
+            <p>Não cobramos pelo acesso ao servidor ou ao modpack. O acesso é gratuito e nenhuma vantagem no jogo depende de pagamento.</p>
+          </details>
+
+          <details>
+            <summary>O jogo não abriu. Onde peço ajuda? <span>+</span></summary>
+            <p>No <a href="#comunidade">grupo de WhatsApp do modpack</a>. Informe sempre o sistema do computador, a versão do modpack e a mensagem de erro.</p>
+          </details>
+
+          <details>
+            <summary>Posso contribuir com o projeto? <span>+</span></summary>
+            <p>Sim: traga ideias, ajude novos jogadores e participe das construções. A forma de apoio financeiro voluntário ainda está sendo definida pelo Enéias.</p>
+          </details>
+        </div>
+      </section>
     </div>
 
     <section class="closing ground-arrival" aria-label="Paisagem real do modpack Campo de Marte">
@@ -256,20 +257,20 @@
             </div>
           </div>
           <div class="credits">
-            <h3>Quem fez</h3>
-            <dl>
-              <dt>JrEneias / Enéias Marques Jr.</dt>
-              <dd>Coleta de mods, configurações, correções de texturas, criatividade e composição</dd>
-              <dt>Vitor</dt>
-              <dd>Criação do site</dd>
-            </dl>
-            <p>Obrigado a quem cobrou, empolgou e esperou ansiosamente por este mundo.</p>
-            <p>Foram utilizadas IAs como Antigravity, Gemini e Copilot para assistência e desenvolvimento do modpack. No site, Claude.</p>
+            <img src="assets/eneias.webp" alt="Enéias, em ilustração" width="400" height="400" loading="lazy">
+            <div>
+              <h3>Enéias</h3>
+              <p>Criador do modpack: coleta de mods, configurações, correções de texturas, criatividade e composição.</p>
+            </div>
+            <div class="thanks">
+              <p>Obrigado a quem cobrou, empolgou e esperou ansiosamente por este mundo.</p>
+              <p>Foram utilizadas IAs para assistência e desenvolvimento: Antigravity, Gemini, Copilot e Claude.</p>
+            </div>
           </div>
         </div>
         <div class="farewell">
           <h2>Nos vemos<br>do outro <em>lado.</em></h2>
-          <img src="assets/alter-ego.webp" alt="Personagem do JrEneias, de boné e óculos de aviador, com um filhote de onça no ombro" width="566" height="900" loading="lazy">
+          <img src="assets/alter-ego.webp" alt="Personagem do Enéias, de boné e óculos de aviador, com um filhote de onça no ombro" width="566" height="900" loading="lazy">
         </div>
       </div>
 
