@@ -30,39 +30,50 @@ music.addEventListener('click', () => { if (song.paused) song.play().catch(syncM
 song.addEventListener('play', syncMusic);
 song.addEventListener('pause', syncMusic);
 
+// Trilho arrastável embaixo de uma fila que desliza: avião nas fotos, barquinho nos vídeos.
+function ride(track, noun) {
+  const route = track.parentElement.querySelector('.route'), pilot = route.querySelector('input'), items = [...track.children];
+  const glide = left => track.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const spot = item => item.offsetLeft - items[0].offsetLeft;
+  const nearest = () => items.reduce((best, item, i) => Math.abs(spot(item) - track.scrollLeft) < Math.abs(spot(items[best]) - track.scrollLeft) ? i : best, 0);
+  // goal: para onde já está indo, para cliques seguidos somarem em vez de se perderem no meio do deslize.
+  let landing, settle, goal = null;
+  const move = step => { goal = Math.max(0, Math.min(items.length - 1, (goal ?? nearest()) + step)); glide(spot(items[goal])); };
+  const sync = () => {
+    const progress = Math.min(1, track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth));
+    const current = Math.round(progress * (items.length - 1)) + 1;
+    route.style.setProperty('--at', progress);
+    route.lastElementChild.textContent = current + ' / ' + items.length;
+    pilot.setAttribute('aria-valuetext', noun + ' ' + current + ' de ' + items.length);
+    if (!pilot.matches(':active')) pilot.value = progress;
+  };
+  track.addEventListener('scroll', () => { sync(); clearTimeout(settle); settle = setTimeout(() => { goal = null; }, 150); }, { passive: true });
+  addEventListener('resize', sync);
+  // O encaixe sai enquanto o trilho é arrastado e volta quando para no item mais próximo.
+  pilot.addEventListener('input', () => {
+    clearTimeout(landing);
+    goal = null;
+    track.style.scrollSnapType = 'none';
+    track.scrollLeft = pilot.value * (track.scrollWidth - track.clientWidth);
+  });
+  pilot.addEventListener('change', () => {
+    move(0);
+    landing = setTimeout(() => { track.style.scrollSnapType = ''; sync(); }, 600);
+  });
+  pilot.addEventListener('keydown', event => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    move(step);
+  });
+  sync();
+  return move;
+}
 const track = document.querySelector('.gallery-track'), steps = document.querySelectorAll('.gallery-nav button');
-const route = document.querySelector('.route'), pilot = route.querySelector('input');
-let landing;
-const syncRoute = () => {
-  const progress = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth), total = track.children.length;
-  route.style.setProperty('--at', Math.min(1, progress));
-  const photo = Math.round(progress * (total - 1)) + 1;
-  route.lastElementChild.textContent = photo + ' / ' + total;
-  pilot.setAttribute('aria-valuetext', 'Foto ' + photo + ' de ' + total);
-  if (!pilot.matches(':active')) pilot.value = progress;
-};
-const syncSteps = () => { syncRoute(); steps[0].disabled = track.scrollLeft < 8; steps[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
-steps.forEach(button => button.addEventListener('click', () => {
-  const width = track.children[1].offsetLeft - track.children[0].offsetLeft;
-  track.scrollBy({ left: width * Number(button.dataset.step), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-}));
+const movePhotos = ride(track, 'Foto');
+ride(document.querySelector('.videos .world-grid'), 'Vídeo');
+const syncSteps = () => { steps[0].disabled = track.scrollLeft < 8; steps[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+steps.forEach(button => button.addEventListener('click', () => movePhotos(Number(button.dataset.step))));
 track.addEventListener('scroll', syncSteps, { passive: true });
-// O encaixe das fotos sai enquanto o avião é arrastado e volta quando ele pousa na mais próxima.
-pilot.addEventListener('input', () => {
-  clearTimeout(landing);
-  track.style.scrollSnapType = 'none';
-  track.scrollLeft = pilot.value * (track.scrollWidth - track.clientWidth);
-});
-pilot.addEventListener('change', () => {
-  const width = track.children[1].offsetLeft - track.children[0].offsetLeft;
-  track.scrollTo({ left: Math.round(track.scrollLeft / width) * width, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  landing = setTimeout(() => { track.style.scrollSnapType = ''; syncRoute(); }, 600);
-});
-pilot.addEventListener('keydown', event => {
-  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  steps[step > 0 ? 1 : 0].click();
-});
 addEventListener('resize', syncSteps);
 syncSteps();

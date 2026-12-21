@@ -40,4 +40,5 @@ A página desce o mundo ao rolar. `.layered` põe a camada no topo da seção: `
 - `#instalar`, logo depois dos requisitos: dois painéis (Modrinth e Freesm), 5 passos numerados cada, e a faixa do servidor no fim. O link "Primeira vez?" na abertura leva até lá.
 - Nomes de botões do Freesm conferidos na tradução pt-BR do Prism Launcher, de onde ele vem: Contas, Adicionar instância, Importar, Iniciar.
 - `.copy-server`: qualquer botão com essa classe copia o endereço do servidor.
-- `favicon.png`: dirigível "14" em pixel art 16x16 ampliado 4x. O letreiro inteiro não se lê nesse tamanho.
+- `icone-aba.png`: dirigível "14" em pixel art 16x16 ampliado 12x (192px, para o Chrome do celular). O letreiro inteiro não se lê nesse tamanho.
+- Vídeos no celular: barquinho sobre ondas (`.route.boat`) desliza a fila. No PC os vídeos ficam todos à vista e ele some. Fotos e vídeos usam a mesma função `ride()` em `app.js`.

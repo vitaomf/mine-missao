@@ -156,6 +156,10 @@
 .route:has(input:active) i { --w:56; --frames:8; --px:1px; animation:prop-spin .32s steps(8) infinite; }
 .route:has(input:focus-visible) i { outline:3px solid var(--accent); outline-offset:4px; }
 @media (hover:hover) { .route:has(input:hover) i { translate:0 -2px; } }
+.boat { display:none; }
+.boat::before { top:auto; bottom:4px; height:4px; border:0; background:url(assets/onda.png) 0 0 / 8px 4px repeat-x; }
+.boat i { bottom:3px; margin-left:5px; width:45px; height:43px; background:url(assets/barquinho.png) 0 0 / 180px 43px; }
+.boat:has(input:active) i { --w:45; --frames:4; animation:prop-spin .64s steps(4) infinite; }
 .gallery-track:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .gallery-track figure { flex:0 0 min(780px, 86%); margin:0; scroll-snap-align:start; }
 .gallery-track img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border:8px solid #8a5a2c; border-color:#b07a42 #6b3f1f #5a3418 #96642f; outline:3px solid #1d120a; outline-offset:-3px; box-shadow:0 0 0 3px #1d120a; }
@@ -220,7 +224,8 @@
   .layered { padding-top:104px; }
   .gallery-nav { display:none; }
   .gallery-track, .videos .world-grid { margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter); }
-  .videos .world-grid { display:flex; gap:14px; margin-top:26px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:14px; }
+  .videos .world-grid { display:flex; gap:14px; margin-top:26px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .boat { display:flex; }
   .videos .feature { flex:0 0 84%; scroll-snap-align:start; }
   .videos .feature:has(iframe) { flex-basis:100%; }
   .qr { display:none; }
