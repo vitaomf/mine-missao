@@ -83,28 +83,6 @@
           "hex": "#929e79"
         }
       },
-      "disabled": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.2706,
-            0.2902,
-            0.2706
-          ],
-          "hex": "#454a45"
-        }
-      },
-      "disabled-text": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.8784,
-            0.8784,
-            0.8471
-          ],
-          "hex": "#e0e0d8"
-        }
-      },
       "sage": {
         "$value": {
           "colorSpace": "srgb",

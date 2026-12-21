@@ -10,17 +10,21 @@
   <link rel="stylesheet" href="hub.css">
 </head>
 <body>
+  <button id="music" class="music" type="button" aria-label="Tocar música tema" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+  </button>
+  <audio id="theme-song" src="assets/tema.mp3" preload="none" loop></audio>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <main id="conteudo">
     <section class="hero sky-scene hub-hero" aria-label="Campo de Marte: instalação e acesso">
       <div class="scene-layer sky-layer" data-depth="0.03" aria-hidden="true">
-        <img src="assets/sky.webp" alt="" width="1200" height="675" fetchpriority="high">
+        <img src="assets/sky.webp" alt="" width="1600" height="900" fetchpriority="high">
       </div>
       <div class="scene-haze" aria-hidden="true"></div>
       <div class="hub-layout">
         <div class="hub-panel">
-          <span class="hub-status">PRÉVIA · PREPARANDO A PRÓXIMA EXPEDIÇÃO</span>
+          <span class="hub-status">MINECRAFT 1.21.1 · NEOFORGE</span>
           <div class="hub-brand">
             <h1><img class="hub-logo" src="assets/campo-de-marte-logo.webp" alt="Minecraft Campo de Marte" width="2688" height="1512" fetchpriority="high"></h1>
             <span class="menu-splash">Seu próximo mundo!</span>
@@ -29,19 +33,19 @@
           <div class="launcher-grid">
             <article class="launcher-card" aria-labelledby="modrinth-title">
               <h2 id="modrinth-title">Modrinth</h2>
-              <p>Launcher e pacote para jogar.</p>
-              <a class="launcher-link" href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">1. Baixar launcher <span aria-hidden="true">↗</span><span class="sr-only"> Modrinth (nova aba)</span></a>
-              <button class="pack-button" type="button" disabled>2. Modpack Modrinth <span>Em preparação</span></button>
+              <p>Baixe o launcher e o modpack:</p>
+              <a class="launcher-link" href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">Site oficial do Modrinth <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba)</span></a>
+              <a class="launcher-link pack-button" href="https://drive.google.com/file/d/1ATI_JqtIc0Sof8OkDtnYv7zC8dh55V7E/view" target="_blank" rel="noopener noreferrer">Modpack .mrpack para importar <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba no Google Drive)</span></a>
             </article>
             <article class="launcher-card" aria-labelledby="freesm-title">
               <h2 id="freesm-title">Freesm</h2>
-              <p>Segundo caminho de instalação.</p>
-              <button class="launcher-link" type="button" disabled>1. Launcher <span>A confirmar</span></button>
-              <button class="pack-button" type="button" disabled>2. Modpack Freesm <span>Em preparação</span></button>
+              <p>Baixe o launcher e o modpack:</p>
+              <a class="launcher-link" href="https://freesmlauncher.org/" target="_blank" rel="noopener noreferrer">Site oficial do Freesm <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba)</span></a>
+              <a class="launcher-link pack-button" href="https://drive.google.com/file/d/1P-D04ZNiALHCIk81E3_cvpaUBJEPgqyh/view" target="_blank" rel="noopener noreferrer">Modpack .zip para importar <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba no Google Drive)</span></a>
             </article>
           </div>
-          <aside class="java-note" role="note"><strong>Antes de instalar: confira o Java.</strong><span>A versão necessária será informada junto ao modpack.</span><a href="#comecar">Ver guia de instalação <span aria-hidden="true">↘</span></a></aside>
-          <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Endereço e convite do Discord em confirmação.</span></div><span class="server-status">Em breve</span></div>
+          <aside class="java-note" role="note"><strong>Antes de instalar: confira o Java.</strong><span>O Minecraft 1.21.1 usa Java 21.</span><a href="#comecar">Ver requisitos <span aria-hidden="true">↘</span></a></aside>
+          <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Use este endereço em Multijogador:</span><code id="server-address">practicing-incentives.tun.ply.gg</code></div><button id="copy-server" type="button" aria-live="polite">Copiar endereço</button></div>
         </div>
         <div class="hub-art" aria-hidden="true"><div class="airship-float"><img src="assets/campo-de-marte-airship.webp" alt="" width="2048" height="2048"></div><span>CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
       </div>
@@ -67,66 +71,87 @@
       </div>
 
       <section class="start section textured-stone" id="comecar">
-        <div class="start-intro">
-          <span class="eyebrow">01 / DAQUI ATÉ O PRIMEIRO BLOCO</span>
-          <h2>Do download<br>ao primeiro <em>bloco.</em></h2>
-          <p>Um guia rápido para quando o pacote estiver disponível.</p>
-          <div class="release-note">
-            <span class="status-dot"></span>
-            <div>
-              <strong>Preparando a próxima entrada</strong>
-              <p>Pacote oficial e convite do Discord serão liberados aqui após confirmação do Enéas.</p>
-            </div>
+        <div>
+          <h2>Prepare seu<br><em>computador.</em></h2>
+          <p>Confira se seu PC aguenta jogar sem ou com shader. Os mods do servidor são os mesmos nos dois casos.</p>
+          <ul class="perks">
+            <li>Modpack otimizado para PC fraco</li>
+            <li>Mundo pré-carregado para evitar travamentos</li>
+            <li>Proteção de conta para o seu personagem</li>
+          </ul>
+        </div>
+        <table class="req-table">
+          <caption>Requisitos mínimos</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Peça</span></th><th scope="col">Sem shader</th><th scope="col">Com shader</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CPU</th><td>4 núcleos</td><td>6 núcleos</td></tr>
+            <tr><th scope="row">RAM do PC</th><td>8 GB</td><td>16 GB</td></tr>
+            <tr><th scope="row">Placa de vídeo</th><td>Vídeo integrado</td><td>6 GB de VRAM</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="gallery section" id="mundo" aria-labelledby="gallery-title">
+        <div class="gallery-head">
+          <h2 id="gallery-title">Tudo pensado<br>para o <em>seu PC.</em></h2>
+          <div class="gallery-nav">
+            <button class="button secondary" type="button" data-step="-1" aria-label="Capturas anteriores">←</button>
+            <button class="button secondary" type="button" data-step="1" aria-label="Próximas capturas">→</button>
           </div>
         </div>
-
-        <div class="steps">
-          <article>
-            <span class="step-number">01</span>
-            <div>
-              <h3>Prepare seu computador</h3>
-              <p>Confira se seu PC aguenta jogar sem ou com shader. Os mods do servidor são os mesmos nos dois casos.</p>
-
-              <table class="req-table">
-                <caption>Requisitos mínimos</caption>
-                <thead><tr><th scope="col"><span class="sr-only">Peça</span></th><th scope="col">Sem shader</th><th scope="col">Com shader</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">CPU</th><td>4 núcleos</td><td>6 núcleos</td></tr>
-                  <tr><th scope="row">RAM do PC</th><td>8 GB</td><td>16 GB</td></tr>
-                  <tr><th scope="row">Placa de vídeo</th><td>Vídeo integrado</td><td>6 GB de VRAM</td></tr>
-                </tbody>
-              </table>
-
-              <details>
-                <summary>Diferença entre RAM do PC e RAM do jogo <span>+</span></summary>
-                <p>A tabela fala da <strong>memória RAM total do PC</strong>, que é diferente da <strong>RAM alocada ao Minecraft</strong> no launcher. Não instale versões aleatórias de Java ou drivers por conta própria.</p>
-              </details>
-            </div>
-          </article>
-
-          <article>
-            <span class="step-number">02</span>
-            <div>
-              <h3>Baixe o modpack</h3>
-              <p>Use o pacote oficial de importação no launcher indicado pela equipe.</p>
-              <span class="availability">Pacote, versão e checksum em confirmação</span>
-            </div>
-          </article>
-
-          <article>
-            <span class="step-number">03</span>
-            <div>
-              <h3>Entre no Discord</h3>
-              <p>Veja as regras, libere seu acesso ao servidor e jogue em grupo.</p>
-              <span class="availability">Convite oficial em confirmação</span>
-            </div>
-          </article>
+        <ul class="numbers">
+          <li><strong>+400</strong> mods</li>
+          <li><strong>+50</strong> bosses</li>
+          <li><strong>+100</strong> estruturas</li>
+          <li><strong>5</strong> dimensões</li>
+        </ul>
+        <div class="gallery-track" role="region" aria-label="Capturas do modpack" tabindex="0">
+          <figure>
+            <img src="assets/galeria/horizonte.webp" alt="Paisagem vista do alto até o horizonte, ao pôr do sol" width="1280" height="678" loading="lazy">
+            <figcaption>Visão de longo alcance</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/rio-caverna.webp" alt="Rio entrando em uma caverna entre paredes de pedra" width="1280" height="678" loading="lazy">
+            <figcaption>Cavernas e montanhas planejadas</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/dirigivel-rosa.webp" alt="Dirigível rosa e vermelho sob um buraco negro" width="1280" height="720" loading="lazy">
+            <figcaption>Dirigíveis no céu</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/ilha-dimensao.webp" alt="Ilha flutuante com torres em uma dimensão roxa" width="1280" height="678" loading="lazy">
+            <figcaption>5 dimensões para explorar</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/cidade-suspensa.webp" alt="Construções suspensas com luzes verdes" width="1280" height="720" loading="lazy">
+            <figcaption>+100 estruturas pelo mundo</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/montanha-neve.webp" alt="Montanha nevada com lua cheia e aurora no céu" width="1280" height="684" loading="lazy">
+            <figcaption>Noites com aurora</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/torres.webp" alt="Torres escuras emitindo feixes de luz" width="1280" height="678" loading="lazy">
+            <figcaption>Torres e feixes de luz</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/conves.webp" alt="Convés rosa e vermelho com um cristal no centro" width="1280" height="666" loading="lazy">
+            <figcaption>Texturas feitas à mão</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/mesa-mapa.webp" alt="Mesa vista de cima com um mapa e bússolas" width="1280" height="720" loading="lazy">
+            <figcaption>Mapa na mesa, rota na mão</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/galeria/cratera.webp" alt="Vale escuro com um redemoinho de luz no horizonte" width="1280" height="720" loading="lazy">
+            <figcaption>Sombreamento feito à mão</figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="faq section" id="duvidas">
         <div>
-          <span class="eyebrow">02 / ANTES DE PARTIR</span>
+          <span class="eyebrow">ANTES DE PARTIR</span>
           <h2>Ficou alguma<br><em>dúvida?</em></h2>
         </div>
 
@@ -143,7 +168,7 @@
                 <option value="join">Não consigo entrar no servidor</option>
                 <option value="performance">O jogo está lento</option>
               </select>
-              <output id="help-answer" aria-live="polite">Confira se está usando o pacote e o launcher indicados pela equipe. Anote em qual etapa parou e peça o passo a passo no Discord.</output>
+              <output id="help-answer" aria-live="polite">Confira se está usando o pacote e o launcher indicados pela equipe. Anote em qual etapa parou e peça ajuda no grupo de WhatsApp.</output>
               <button id="copy-help" type="button" class="button secondary">Copiar modelo para pedir ajuda</button>
             </div>
           </details>
@@ -155,13 +180,61 @@
 
           <details>
             <summary>O jogo não abriu. Onde peço ajuda? <span>+</span></summary>
-            <p>O canal de suporte no Discord e a identificação da pessoa ou equipe responsável pelo atendimento serão confirmados junto ao lançamento do pacote. Informe sempre o sistema do computador, a versão do modpack e a mensagem de erro.</p>
+            <p>No <a href="#comunidade">grupo de WhatsApp do modpack</a>. Informe sempre o sistema do computador, a versão do modpack e a mensagem de erro.</p>
           </details>
 
           <details>
             <summary>Posso contribuir com o projeto? <span>+</span></summary>
-            <p>Sim: traga ideias, ajude novos jogadores e participe das construções. O link oficial do APOIA.se para apoio financeiro voluntário será publicado assim que for confirmado pelo Enéas.</p>
+            <p>Sim: traga ideias, ajude novos jogadores e participe das construções. A forma de apoio financeiro voluntário ainda está sendo definida pelo Enéias.</p>
           </details>
+        </div>
+      </section>
+
+      <section class="videos section" id="videos" aria-labelledby="videos-title">
+        <h2 id="videos-title">Veja em <em>movimento.</em></h2>
+        <div class="world-grid">
+          <article class="feature">
+            <div class="real-video" data-video="tz5maMNgWqE" data-title="This is Create. (2025)">
+              <button class="video-play" type="button" aria-label="Assistir: This is Create. (2025)"><img src="assets/videos/tz5maMNgWqE.webp" alt="" width="640" height="360" loading="lazy"><span class="play-disc" aria-hidden="true">▶</span></button>
+            </div>
+            <h3>This is Create. (2025)</h3>
+            <p class="video-source">Canal Mysda no YouTube</p>
+          </article>
+          <article class="feature">
+            <div class="real-video" data-video="SO8tpWfZjGk" data-title="Create Aeronautics">
+              <button class="video-play" type="button" aria-label="Assistir: Create Aeronautics"><img src="assets/videos/SO8tpWfZjGk.webp" alt="" width="640" height="360" loading="lazy"><span class="play-disc" aria-hidden="true">▶</span></button>
+            </div>
+            <h3>Create Aeronautics</h3>
+            <p class="video-source">Canal Create Aeronautics no YouTube</p>
+          </article>
+          <article class="feature">
+            <div class="real-video" data-video="IQh9vZf5UXQ" data-title="Bosses Rise">
+              <button class="video-play" type="button" aria-label="Assistir: Bosses Rise"><img src="assets/videos/IQh9vZf5UXQ.webp" alt="" width="640" height="360" loading="lazy"><span class="play-disc" aria-hidden="true">▶</span></button>
+            </div>
+            <h3>Bosses Rise</h3>
+            <p class="video-source">Canal 1Mark_ no YouTube</p>
+          </article>
+          <article class="feature">
+            <div class="real-video" data-video="kM3TnZf7YWs" data-title="Terralith, Tectonic e Distant Horizons">
+              <button class="video-play" type="button" aria-label="Assistir: Terralith, Tectonic e Distant Horizons"><img src="assets/videos/kM3TnZf7YWs.webp" alt="" width="640" height="360" loading="lazy"><span class="play-disc" aria-hidden="true">▶</span></button>
+            </div>
+            <h3>Terralith, Tectonic e Distant Horizons</h3>
+            <p class="video-source">Canal Raytraceforge no YouTube</p>
+          </article>
+          <article class="feature">
+            <div class="real-video" data-video="jKu3fAZSaPw" data-title="The Aether">
+              <button class="video-play" type="button" aria-label="Assistir: The Aether"><img src="assets/videos/jKu3fAZSaPw.webp" alt="" width="640" height="360" loading="lazy"><span class="play-disc" aria-hidden="true">▶</span></button>
+            </div>
+            <h3>The Aether</h3>
+            <p class="video-source">Canal The Aether Team no YouTube</p>
+          </article>
+          <article class="feature">
+            <div class="real-video" data-video="3PdSq2SPPKY" data-title="Punchy! e Hyper Punchy">
+              <button class="video-play" type="button" aria-label="Assistir: Punchy! e Hyper Punchy"><img src="assets/videos/3PdSq2SPPKY.webp" alt="" width="640" height="360" loading="lazy"><span class="play-disc" aria-hidden="true">▶</span></button>
+            </div>
+            <h3>Punchy! e Hyper Punchy</h3>
+            <p class="video-source">Canal Gamomnia no YouTube</p>
+          </article>
         </div>
       </section>
     </div>
@@ -173,11 +246,30 @@
       <div class="ground-veil" aria-hidden="true"></div>
 
       <div class="closing-content">
-        <span class="eyebrow">UM OLHAR PARA DENTRO · CAPTURA REAL DO MODPACK</span>
-        <h2>Nos vemos<br>do outro <em>lado.</em> <span>↗</span></h2>
-        <p>Construções, paisagens e histórias que já fazem parte deste mundo.</p>
-        <div class="closing-actions">
-          <a class="button primary" href="https://drive.google.com/drive/folders/1ZBJykq7p6rCCogsISXKWONyEIZFNELIF" target="_blank" rel="noopener noreferrer">Ver capturas do mundo <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba no Google Drive)</span></a>
+        <div class="closing-panels">
+          <div class="community" id="comunidade">
+            <a class="qr" href="https://chat.whatsapp.com/LgQLO3WazkY709DR8f9D0k" target="_blank" rel="noopener noreferrer"><img src="assets/whatsapp-qr.png" alt="QR Code do grupo de WhatsApp do modpack (abre em nova aba)" width="328" height="328" loading="lazy"></a>
+            <div>
+              <h3>Tire dúvidas e entre para a comunidade</h3>
+              <p>Suporte e conversa acontecem no grupo de WhatsApp do modpack.</p>
+              <a class="button primary" href="https://chat.whatsapp.com/LgQLO3WazkY709DR8f9D0k" target="_blank" rel="noopener noreferrer">Entrar no grupo <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba)</span></a>
+            </div>
+          </div>
+          <div class="credits">
+            <h3>Quem fez</h3>
+            <dl>
+              <dt>JrEneias / Enéias Marques Jr.</dt>
+              <dd>Coleta de mods, configurações, correções de texturas, criatividade e composição</dd>
+              <dt>Vitor</dt>
+              <dd>Criação do site</dd>
+            </dl>
+            <p>Obrigado a quem cobrou, empolgou e esperou ansiosamente por este mundo.</p>
+            <p>Foram utilizadas IAs como Antigravity, Gemini e Copilot para assistência e desenvolvimento do modpack. No site, Claude.</p>
+          </div>
+        </div>
+        <div class="farewell">
+          <h2>Nos vemos<br>do outro <em>lado.</em></h2>
+          <img src="assets/alter-ego.webp" alt="Personagem do JrEneias, de boné e óculos de aviador, com um filhote de onça no ombro" width="566" height="900" loading="lazy">
         </div>
       </div>
 
@@ -185,8 +277,7 @@
         <a class="brand" href="#">
           <img class="brand-logo" src="assets/campo-de-marte-logo.webp" alt="Campo de Marte" width="2688" height="1512">
         </a>
-        <p>Uma comunidade. Infinitas possibilidades.</p>
-        <span>Projeto independente criado por Enéas, sem afiliação à Mojang ou Microsoft.</span>
+        <span>Projeto independente criado por Enéias, sem afiliação à Mojang ou Microsoft.</span>
       </footer>
     </section>
   </main>

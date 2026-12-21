@@ -4,3 +4,26 @@ let storedTheme; try { storedTheme = localStorage.getItem('mine-theme'); } catch
 applyTheme(storedTheme === 'light');
 themeButton?.addEventListener('click', () => { const light = document.documentElement.dataset.theme !== 'light'; applyTheme(light); try { localStorage.setItem('mine-theme', light ? 'light' : 'dark'); } catch {} });
 let toastTimer; document.querySelectorAll('.pending').forEach(button => button.addEventListener('click', () => { const toast = document.querySelector('#toast'); toast.textContent = button.dataset.message; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 6500); }));
+
+const copyServer = document.querySelector('#copy-server');
+copyServer.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.querySelector('#server-address').textContent); copyServer.textContent = 'Endereço copiado'; }
+  catch { copyServer.textContent = 'Selecione e copie'; }
+  setTimeout(() => { copyServer.textContent = 'Copiar endereço'; }, 4000);
+});
+
+const music = document.querySelector('#music'), song = document.querySelector('#theme-song');
+const syncMusic = () => { music.setAttribute('aria-pressed', String(!song.paused)); };
+music.addEventListener('click', () => { if (song.paused) song.play().catch(syncMusic); else song.pause(); });
+song.addEventListener('play', syncMusic);
+song.addEventListener('pause', syncMusic);
+
+const track = document.querySelector('.gallery-track'), steps = document.querySelectorAll('.gallery-nav button');
+const syncSteps = () => { steps[0].disabled = track.scrollLeft < 8; steps[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+steps.forEach(button => button.addEventListener('click', () => {
+  const width = track.children[1].offsetLeft - track.children[0].offsetLeft;
+  track.scrollBy({ left: width * Number(button.dataset.step), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+track.addEventListener('scroll', syncSteps, { passive: true });
+addEventListener('resize', syncSteps);
+syncSteps();
