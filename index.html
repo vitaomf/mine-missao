@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="hub.css">
 </head>
 <body>
-  <button id="music" class="music" type="button" aria-label="Tocar música tema" aria-pressed="false">
+  <button id="music" class="music" type="button" aria-label="Ligar música e som dos aviões" aria-pressed="false">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg>
   </button>
   <audio id="theme-song" src="assets/tema.mp3" preload="none" loop></audio>
@@ -23,12 +23,16 @@
         <img src="assets/sky.webp" alt="" width="1600" height="900" fetchpriority="high">
       </div>
       <div class="scene-haze" aria-hidden="true"></div>
+      <div class="planes" aria-hidden="true">
+        <div class="plane-path"><div class="plane"><i></i></div></div>
+        <div class="plane-path back"><div class="plane"><i></i></div></div>
+      </div>
       <div class="hub-layout">
         <div class="hub-panel">
           <span class="hub-status">MINECRAFT 1.21.1 · NEOFORGE</span>
           <div class="hub-brand">
             <h1><img class="hub-logo" src="assets/campo-de-marte-logo.webp" srcset="assets/campo-de-marte-logo-1200.webp 1200w, assets/campo-de-marte-logo.webp 2688w" sizes="(max-width:1000px) 92vw, 56vw" alt="Minecraft Campo de Marte" width="2688" height="1512" fetchpriority="high"></h1>
-            <span class="menu-splash">Seu próximo mundo!</span>
+            <button id="splash" class="menu-splash" type="button" aria-live="polite">Seu próximo mundo!</button>
           </div>
           <div class="send-pc">
             <p>O jogo roda no computador. Mande o link para o seu e baixe por lá.</p>
@@ -52,7 +56,7 @@
           <aside class="java-note" role="note"><strong>Antes de instalar: confira o Java.</strong><span>O Minecraft 1.21.1 usa Java 21.</span><a href="#comecar">Ver requisitos <span aria-hidden="true">↘</span></a></aside>
           <div class="server-strip"><div><strong>Nos encontramos no servidor.</strong><span>Use este endereço em Multijogador:</span><code id="server-address">practicing-incentives.tun.ply.gg</code></div><button id="copy-server" type="button" aria-live="polite">Copiar endereço</button></div>
         </div>
-        <div class="hub-art" aria-hidden="true"><div class="airship-float"><img src="assets/campo-de-marte-airship.webp" srcset="assets/campo-de-marte-airship-720.webp 720w, assets/campo-de-marte-airship.webp 2048w" sizes="(max-width:560px) 64vw, (max-width:1000px) 31vw, 50vw" alt="" width="2048" height="2048"></div><span>CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
+        <div class="hub-art"><button id="airship" class="airship-float" type="button" aria-label="Abrir o diário de bordo do dirigível CDM-14"><img src="assets/campo-de-marte-airship.webp" srcset="assets/campo-de-marte-airship-720.webp 720w, assets/campo-de-marte-airship.webp 2048w" sizes="(max-width:560px) 64vw, (max-width:1000px) 31vw, 50vw" alt="" width="2048" height="2048"></button><span aria-hidden="true">CDM–14 / PRONTO PARA A PRÓXIMA VIAGEM</span></div>
       </div>
       <div class="hub-bottom"><span>Uma comunidade. Infinitas possibilidades.</span><button id="motion-toggle" type="button" aria-pressed="false">Pausar animações Ⅱ</button></div>
     </section>
@@ -275,7 +279,7 @@
         </div>
         <div class="farewell">
           <h2>Nos vemos<br>do outro <em>lado.</em></h2>
-          <img src="assets/alter-ego.webp" alt="Personagem do Enéias, de boné e óculos de aviador, com um filhote de onça no ombro" width="566" height="900" loading="lazy">
+          <button id="ounce" type="button" aria-label="Fazer carinho na onça"><img src="assets/alter-ego.webp" alt="Personagem do Enéias, de boné e óculos de aviador, com um filhote de onça no ombro" width="566" height="900" loading="lazy"></button>
         </div>
       </div>
 
@@ -288,10 +292,17 @@
     </section>
   </main>
 
+  <dialog id="logbook" class="logbook" aria-labelledby="logbook-title">
+    <h2 id="logbook-title">Diário de bordo</h2>
+    <p id="logbook-text" aria-live="polite"></p>
+    <p id="logbook-mod" class="logbook-mod"></p>
+    <div class="logbook-actions"><button id="logbook-next" type="button">Virar página</button><button id="logbook-close" type="button">Fechar</button></div>
+  </dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div>
   <script src="app.js"></script>
   <script src="help.js"></script>
   <script src="scene.js"></script>
+  <script src="eggs.js"></script>
   <script src="media.js"></script>
 </body>
 </html>

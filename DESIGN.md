@@ -15,3 +15,12 @@ Pedidos do Enéias aplicados em 21/12/2026: requisitos em destaque com frases do
 Equilíbrio (21/12/2026, pedido do Vitor): toda seção usa a mesma margem lateral, --gutter em main.css (20px no celular). Ordem: abertura, requisitos, mundo, vídeos, dúvidas, comunidade e crédito, despedida. Crédito só do Enéias, um nome, com assets/eneias.webp (recorte da foto que ele mandou e liberou em 21/12/2026); não citar o criador do site. No celular, capturas e vídeos deslizam para o lado e o QR some, fica o botão do grupo.
 
 Celular (21/12/2026, pedido do Vitor): o jogo não instala no celular, então a primeira ação em aparelho de toque é mandar o link ao PC (compartilhamento do sistema; sem ele, copia o link). Escondido no computador. Logo e dirigível têm versão menor via srcset (-1200 e -720).
+
+## Aviões e segredos
+
+- Aviões em pixel art (`assets/aviao-laranja.png`, 8 quadros de 56x43; `assets/aviao-verde.png`, 8 de 62x37; `assets/fumaca.png`, 6 de 34x9), hélice, tremor das peças e fumaça animados com `steps()`. O tamanho é `--px` em `hub.css`: só número inteiro, senão embaça.
+- Dois aviões cruzam o céu atrás do conteúdo (`.planes`, z-index -3), um por vez; no celular só o laranja. Param com "Pausar animações"; com movimento reduzido, um fica parado à vista.
+- `eggs.js`: frase da logo (`#splash`), diário de bordo (`#airship` abre `#logbook`), avião (dá um looping) e onça (`#ounce`, corações). Cada um libera uma conquista no `#toast`; o total fica em `localStorage` (`mine-secrets`).
+- O diário só cita mods que estão no `.mrpack`. Ao trocar o pacote, conferir de novo.
+- `.hub-layout` não recebe clique, só os filhos: é o que deixa tocar no avião que passa atrás.
+- Som do motor: sintetizado em `eggs.js` (Web Audio, sem arquivo). Toca baixo quando um avião passa com o botão de som ligado, ou ao tocar no avião. Nunca começa sozinho; para com "Pausar animações".
