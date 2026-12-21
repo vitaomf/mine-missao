@@ -4,3 +4,5 @@ Minecraft assets belong to Mojang / Microsoft. This independent community projec
 The isometric composition and website interface are original code-based artwork.
 
 Original pixel art made for this site: icones.png, camada-*.png, fogueira.png, piloto.png, aviao-*.png, fumaca.png.
+
+Launcher logos, used only to identify each launcher and unmodified: modrinth.svg (Simple Icons) and freesm.svg (FreesmTeam/FreesmLauncher, program_info). They belong to their owners.

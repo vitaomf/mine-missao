@@ -29,7 +29,8 @@ Celular (21/12/2026, pedido do Vitor): o jogo não instala no celular, então a 
 
 A página desce o mundo ao rolar. `.layered` põe a camada no topo da seção: `camada-grama.png` (requisitos), `camada-pedra.png` (mundo), `camada-funda.png` (vídeos), `camada-lava.png` (dúvidas). 192x20 px, exibidas em 3x no PC e 2x no celular.
 
-- `.ic` com `--i` de 0 a 14 escolhe o ícone em `icones.png` (16x16, só em 2x ou 3x): pena, mundo, escudo, chave, engrenagem, caveira, torre, portal, CPU, RAM, placa de vídeo, picareta, esmeralda, alerta, coração.
-- Capturas em moldura de madeira com legenda em placa. A barra de rolagem saiu; `.route` leva o avião laranja até a foto atual e mostra "5 / 10" (`syncRoute` em `app.js`).
+- `.ic` com `--i` de 0 a 15 escolhe o ícone em `icones.png` (16x16, só em 2x ou 3x): pena, mundo, escudo, chave, engrenagem, caveira, torre, portal, CPU, RAM, placa de vídeo, picareta, esmeralda, alerta, coração, SSD.
+- Capturas em moldura de madeira com legenda em placa. A barra de rolagem saiu; `.route` leva o avião laranja até a foto atual e mostra "5 / 10" (`syncRoute` em `app.js`). O avião é um `input range` invisível por cima do desenho: arrasta com mouse e dedo, anda uma foto por vez nas setas do teclado e pousa na foto mais próxima ao soltar.
 - Dúvidas em painéis com o piloto falando; fogueira de 4 quadros na comunidade, que obedece "Pausar animações" e movimento reduzido; foto do Enéias em moldura dourada.
 - Tudo desenhado para este site, sem textura da Mojang.
+- Logos oficiais `modrinth.svg` e `freesm.svg` ao lado do nome nos cartões dos launchers, sem alterar cor nem forma.

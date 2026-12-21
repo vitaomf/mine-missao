@@ -32,11 +32,15 @@ song.addEventListener('play', syncMusic);
 song.addEventListener('pause', syncMusic);
 
 const track = document.querySelector('.gallery-track'), steps = document.querySelectorAll('.gallery-nav button');
-const route = document.querySelector('.route');
+const route = document.querySelector('.route'), pilot = route.querySelector('input');
+let landing;
 const syncRoute = () => {
   const progress = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth), total = track.children.length;
   route.style.setProperty('--at', Math.min(1, progress));
-  route.lastElementChild.textContent = Math.round(progress * (total - 1)) + 1 + ' / ' + total;
+  const photo = Math.round(progress * (total - 1)) + 1;
+  route.lastElementChild.textContent = photo + ' / ' + total;
+  pilot.setAttribute('aria-valuetext', 'Foto ' + photo + ' de ' + total);
+  if (!pilot.matches(':active')) pilot.value = progress;
 };
 const syncSteps = () => { syncRoute(); steps[0].disabled = track.scrollLeft < 8; steps[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
 steps.forEach(button => button.addEventListener('click', () => {
@@ -44,5 +48,22 @@ steps.forEach(button => button.addEventListener('click', () => {
   track.scrollBy({ left: width * Number(button.dataset.step), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 track.addEventListener('scroll', syncSteps, { passive: true });
+// O encaixe das fotos sai enquanto o avião é arrastado e volta quando ele pousa na mais próxima.
+pilot.addEventListener('input', () => {
+  clearTimeout(landing);
+  track.style.scrollSnapType = 'none';
+  track.scrollLeft = pilot.value * (track.scrollWidth - track.clientWidth);
+});
+pilot.addEventListener('change', () => {
+  const width = track.children[1].offsetLeft - track.children[0].offsetLeft;
+  track.scrollTo({ left: Math.round(track.scrollLeft / width) * width, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  landing = setTimeout(() => { track.style.scrollSnapType = ''; syncRoute(); }, 600);
+});
+pilot.addEventListener('keydown', event => {
+  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  steps[step > 0 ? 1 : 0].click();
+});
 addEventListener('resize', syncSteps);
 syncSteps();
